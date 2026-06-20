@@ -1,0 +1,96 @@
+# ==========================================
+# UV Package Manager
+# ==========================================
+# UV creates a lockfile (uv.lock) which you SHOULD commit to version control
+# so everyone on your team gets the exact same dependencies.
+# However, we ignore the downloaded cache and python installs:
+.python_versions
+uv_cache/
+
+# ==========================================
+# Python Virtual Environment
+# ==========================================
+.venv/
+venv/
+env/
+
+# ==========================================
+# Python Bytecode / Compiled Files
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ==========================================
+# Distribution / Packaging
+# ==========================================
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ==========================================
+# FastAPI Specific
+# ==========================================
+# FastAPI doesn't create specific files, but you might use tools around it:
+
+# Pydantic might dump errors or schemas locally
+*.schema.json
+
+# ==========================================
+# Environment & Secrets (CRITICAL)
+# ==========================================
+# Never commit your .env files to GitHub!
+.env
+.env.local
+.env.*.local
+
+# ==========================================
+# Database Files (If using SQLite locally)
+# ==========================================
+*.db
+*.sqlite3
+
+# ==========================================
+# IDEs and Editors
+# ==========================================
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# PyCharm
+.idea/
+
+# ==========================================
+# Testing & Coverage
+# ==========================================
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# ==========================================
+# OS Generated Files
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
