@@ -1,4 +1,4 @@
-from .base import Base
+from src.database.base import Base
 from sqlalchemy import Text
 from sqlalchemy.orm import mapped_column, Mapped
 

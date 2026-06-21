@@ -13,5 +13,5 @@ def utc_now():
 class Base(AsyncAttrs, DeclarativeBase):
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, nullable=False, default=uuid.uuid4)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True),default=utc_now, nullable=False)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False, onupdate=utc_now)
 

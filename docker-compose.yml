@@ -24,6 +24,7 @@ services:
     volumes:
       - ./src:/app/src
       - ./alembic.ini:/app/alembic.ini
+      - ./migrations:/app/migrations
     depends_on:
       db:
         condition: service_healthy

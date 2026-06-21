@@ -10,8 +10,8 @@ from alembic import context
 # from os import getenv
 from src.config.settings import settings
 
-from src.database.models.base import Base
-from src.database.models.parent import Parent
+from src.database.base import Base
+from src.parent.model import Parent
 
 DATABASE_URL = settings.DATABASE_URL
 
