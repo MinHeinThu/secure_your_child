@@ -13,7 +13,10 @@ dependencies = [
     "python-dotenv>=1.2.2",
     "pydantic-settings>=2.14.1",
     "argon2-cffi>=25.1.0",
-    "passlib>=1.7.4",
+    "python-multipart>=0.0.32",
+    "pyjwt>=2.13.0",
+    "pwdlib[argon2]>=0.3.0",
+    "phonenumbers>=9.0.33",
 ]
 
 [tool.fastapi]

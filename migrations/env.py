@@ -11,7 +11,7 @@ from alembic import context
 from src.config.settings import settings
 
 from src.database.base import Base
-from src.parent.model import Parent
+from src.user.model import User
 
 DATABASE_URL = settings.DATABASE_URL
 

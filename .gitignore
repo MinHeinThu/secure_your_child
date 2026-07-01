@@ -94,3 +94,8 @@ htmlcov/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# custom 
+docs
+/docs
+docs/

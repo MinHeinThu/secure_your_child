@@ -7,7 +7,7 @@ from src.config.settings import settings
 
 DATABASE_URL = settings.DATABASE_URL
 
-engine = create_async_engine(DATABASE_URL, echo=True)
+engine = create_async_engine(DATABASE_URL, echo=settings.DEBUG)
 
 async_session = async_sessionmaker(engine, expire_on_commit=False)
 
