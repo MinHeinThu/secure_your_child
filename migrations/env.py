@@ -10,7 +10,8 @@ from alembic import context
 # from os import getenv
 from src.config.settings import settings
 
-from src.database.base import Base
+from src.database.base import Base, UserMixin, TokenMixin
+from src.auth.model import RefreshToken
 from src.user.model import User
 
 DATABASE_URL = settings.DATABASE_URL

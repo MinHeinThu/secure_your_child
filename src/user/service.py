@@ -2,9 +2,11 @@ from typing import AsyncGenerator
 from sqlalchemy.ext.asyncio import AsyncSession
 from .exceptions import DuplicatedUsername,DuplicatedEmailException, DuplicatedPhoneNumberException, InvalidCredentialsException
 from sqlalchemy import select
+import uuid
 
 from src.security.password import hash_password, verify_password, DUMMY_HASH
-from src.security.jwt import create_access_token
+from src.security.jwt import create_access_token, create_refresh_token, decode_refresh_token
+from src.auth.model import RefreshToken
 
 from .schema import UserCreate, UserLogin, LoginResponse, UserLoginInfo
 from .model import User
@@ -69,8 +71,23 @@ async def login_user(session: AsyncSession, data: UserLogin) -> LoginResponse:
 
     access_token = create_access_token({"sub": str(user.id)})
 
+    refresh_token = create_refresh_token({"sub": str(user.id)})
+
+    payload = decode_refresh_token(refresh_token)
+
+    db_token = RefreshToken(
+        jti=payload.jti,
+        user_id=user.id,
+        family_id=uuid.uuid4(),
+        expires_at=payload.exp,
+    )
+
+    session.add(db_token)
+    await session.commit()
+
     return LoginResponse(
         access_token=access_token,
+        refresh_token=refresh_token,
         user=UserLoginInfo(id=user.id, email=user.email,
         role=user.role)
     )

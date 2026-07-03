@@ -7,5 +7,5 @@ class TokenPayload(BaseModel):
     exp: datetime
     iat: datetime
     nbf: datetime
-    jti: UUID
+    jti: str
     type: str

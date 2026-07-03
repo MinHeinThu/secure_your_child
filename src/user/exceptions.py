@@ -6,7 +6,7 @@ class AppException(HTTPException):
 
 class DuplicatedUsername(AppException):
     def __init__(self):
-        super().__init__(status_code=409, detail="Username is already exists")
+        super().__init__(status_code=409, detail="Username already exists")
 
 class DuplicatedEmailException(AppException):
     def __init__(self):

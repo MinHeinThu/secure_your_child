@@ -7,7 +7,6 @@ from fastapi.security import HTTPBearer
 from src.config.settings import settings
 from .schema import TokenPayload
 
-
 # ──────────────────────────────────────────────────────────────────────
 # HTTPBearer extracts the token from the "Authorization: Bearer <tok>"
 # header. FastAPI's Depends(oauth2_scheme) will return an
@@ -89,10 +88,17 @@ def decode_access_token(token: str) -> TokenPayload:
         algorithms=[settings.ALGORITHM],    # ← list, NOT a string
     )
 
-    return TokenPayload(**raw)
+    payload = TokenPayload(**raw)
+    if payload.type != "access":
+        raise jwt.InvalidTokenError("Token is not a access token")
+    return payload
 
-"Why is HS256 fine for our single-server app? When would we switch to RS256?"
+def decode_refresh_token(token: str) -> TokenPayload:
+    raw = jwt.decode(token, settings.SECRET_KEY.get_secret_value(), algorithms=[settings.ALGORITHM])
 
-"""
+    payload = TokenPayload(**raw)
 
-"""
+    if payload.type != "refresh":
+        raise jwt.InvalidTokenError("Token is not a refresh token")
+    
+    return payload
